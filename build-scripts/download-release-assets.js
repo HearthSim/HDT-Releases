@@ -11,7 +11,7 @@ if (!tagName) {
 	process.exit(1);
 }
 
-if (!/v\d+\.\d+\.\d+/.test(tagName)) {
+if (!/^v\d+\.\d+\.\d+$/.test(tagName)) {
 	console.error("Invalid tag name");
 	process.exit(1);
 }
