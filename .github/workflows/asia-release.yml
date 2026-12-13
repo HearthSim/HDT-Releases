@@ -31,5 +31,9 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ASIA_DEPLOY_ROLE_ARN }}
           aws-region: ap-east-1
 
-      - name: Publish
-        run: aws s3 sync tmp_asset_downloads "s3://${{ secrets.AWS_ASIA_S3_BUCKET }}"
+      # clients fail to update if a feed lists packages that are not uploaded yet
+      - name: Publish Packages
+        run: aws s3 sync tmp_asset_downloads "s3://${{ secrets.AWS_ASIA_S3_BUCKET }}" --exclude releases.win.json --exclude RELEASES
+
+      - name: Publish Feeds
+        run: aws s3 sync tmp_asset_downloads "s3://${{ secrets.AWS_ASIA_S3_BUCKET }}" --exclude "*" --include releases.win.json --include RELEASES
